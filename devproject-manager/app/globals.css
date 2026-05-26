@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f6f7f4;
+  --foreground: #141614;
+  --card: #ffffff;
+  --card-foreground: #141614;
+  --popover: #ffffff;
+  --popover-foreground: #141614;
+  --primary: #0f766e;
+  --primary-foreground: #f8fffd;
+  --secondary: #e6f0ec;
+  --secondary-foreground: #163a35;
+  --muted: #edf0ea;
+  --muted-foreground: #66706a;
+  --accent: #f59e0b;
+  --accent-foreground: #1f1603;
+  --destructive: #dc2626;
+  --destructive-foreground: #fff7f7;
+  --border: #dfe5dc;
+  --input: #dfe5dc;
+  --ring: #2dd4bf;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+.dark {
+  --background: #0d1110;
+  --foreground: #eef5ef;
+  --card: #151a18;
+  --card-foreground: #eef5ef;
+  --popover: #151a18;
+  --popover-foreground: #eef5ef;
+  --primary: #2dd4bf;
+  --primary-foreground: #041311;
+  --secondary: #1f2b29;
+  --secondary-foreground: #d8ebe7;
+  --muted: #1c2321;
+  --muted-foreground: #9aa7a1;
+  --accent: #fbbf24;
+  --accent-foreground: #1f1603;
+  --destructive: #ef4444;
+  --destructive-foreground: #fff7f7;
+  --border: #283331;
+  --input: #2b3633;
+  --ring: #5eead4;
+}
+
+/* Accent color presets - applied via data-accent on <html>.
+   These override --primary, --ring, --secondary, and tinted neutrals. */
+
+/* Blue */
+[data-accent="blue"] {
+  --primary: #2563eb;
+  --primary-foreground: #f0f6ff;
+  --ring: #60a5fa;
+}
+[data-accent="blue"].dark {
+  --primary: #60a5fa;
+  --primary-foreground: #041128;
+  --secondary: #1e2a3f;
+  --secondary-foreground: #cfdcf2;
+  --ring: #93c5fd;
+}
+
+/* Purple */
+[data-accent="purple"] {
+  --primary: #7c3aed;
+  --primary-foreground: #f5f0ff;
+  --ring: #a78bfa;
+}
+[data-accent="purple"].dark {
+  --primary: #a78bfa;
+  --primary-foreground: #190a2c;
+  --secondary: #2a1f3f;
+  --secondary-foreground: #ddd0f1;
+  --ring: #c4b5fd;
+}
+
+/* Rose */
+[data-accent="rose"] {
+  --primary: #e11d48;
+  --primary-foreground: #fff1f4;
+  --ring: #fb7185;
+}
+[data-accent="rose"].dark {
+  --primary: #fb7185;
+  --primary-foreground: #2c0712;
+  --secondary: #3a1f25;
+  --secondary-foreground: #f3d3da;
+  --ring: #fda4af;
+}
+
+/* Amber */
+[data-accent="amber"] {
+  --primary: #d97706;
+  --primary-foreground: #fff7e6;
+  --ring: #fbbf24;
+}
+[data-accent="amber"].dark {
+  --primary: #fbbf24;
+  --primary-foreground: #2a1804;
+  --secondary: #3a2d18;
+  --secondary-foreground: #f5e1b2;
+  --ring: #fcd34d;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  border-color: var(--border);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+/* Smoother theme transitions */
+html {
+  color-scheme: light dark;
+}
+body,
+button,
+input,
+select,
+textarea,
+[data-card],
+.card,
+header,
+aside {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+/* Pretty scrollbars */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted-foreground) 40%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted-foreground) 65%, transparent);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+/* Better focus visibility (a11y) */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted-foreground) transparent;
+}
+
+/* Entrance animations */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 45%, transparent); }
+  70%  { box-shadow: 0 0 0 10px color-mix(in srgb, var(--primary) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 0%, transparent); }
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+.animate-fade-in {
+  animation: fade-in 260ms ease both;
+}
+.animate-slide-up {
+  animation: slide-up 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-scale-in {
+  animation: scale-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.66, 0, 0, 1) infinite;
+}
+
+/* Staggered children */
+.stagger > * {
+  opacity: 0;
+  animation: slide-up 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 20ms; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 100ms; }
+.stagger > *:nth-child(4) { animation-delay: 140ms; }
+.stagger > *:nth-child(5) { animation-delay: 180ms; }
+.stagger > *:nth-child(6) { animation-delay: 220ms; }
+.stagger > *:nth-child(n+7) { animation-delay: 260ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Card hover lift */
+.hover-lift {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--foreground) 6%, transparent),
+    0 12px 28px -12px color-mix(in srgb, var(--foreground) 20%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}

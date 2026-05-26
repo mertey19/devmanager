@@ -1,0 +1,14 @@
+import { redirect } from "next/navigation";
+import { SettingsClient } from "@/components/settings/SettingsClient";
+import { createClient } from "@/lib/supabase/server";
+
+export default async function SettingsPage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) redirect("/login");
+
+  return <SettingsClient userId={user.id} email={user.email} />;
+}
